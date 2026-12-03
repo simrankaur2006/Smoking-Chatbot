@@ -50,7 +50,9 @@ if user_input:
             try:
                 response = qa_chain.invoke(user_input)
             except Exception as e:
-                response = "⚠️ Sorry, something went wrong. Please try again."
+                import traceback
+                traceback.print_exc()
+                response = "⚠️ Sorry, something went wrong. Please try again."            
 
         st.markdown(response)
 
