@@ -13,18 +13,20 @@ if not HF_TOKEN:
     raise ValueError("HF_TOKEN not found in .env")
 
 DB_FAISS_PATH = "vectorstore/db_faiss"
-HUGGINGFACE_REPO_ID = "HuggingFaceH4/zephyr-7b-beta"  # ✅ stable
+HUGGINGFACE_REPO_ID = "Qwen/Qwen3-8B" # ✅ stable
 
 def build_qa_chain():
 
     # LLM (HF)
-    endpoint = HuggingFaceEndpoint(
-        repo_id=HUGGINGFACE_REPO_ID,
-        huggingfacehub_api_token=HF_TOKEN,
-        temperature=0.5,
-        max_new_tokens=512,
-    )
-    llm = ChatHuggingFace(llm=endpoint)
+   endpoint = HuggingFaceEndpoint(
+    repo_id=HUGGINGFACE_REPO_ID,
+    huggingfacehub_api_token=HF_TOKEN,
+    provider="auto",
+    temperature=0.5,
+    max_new_tokens=1024,
+)
+
+llm = ChatHuggingFace(llm=endpoint)
     prompt = ChatPromptTemplate.from_template("""
 You are a supportive smoking cessation counseling assistant.
 
